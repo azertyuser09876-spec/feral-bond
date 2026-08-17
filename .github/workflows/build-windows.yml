@@ -1,0 +1,32 @@
+name: Build Windows (.exe)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build-exe:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install electron deps
+        working-directory: electron
+        run: npm install
+
+      - name: Build portable .exe
+        working-directory: electron
+        run: npm run build:win
+
+      - name: Upload .exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FeralBond-windows-exe
+          path: electron/dist/*.exe

@@ -1,0 +1,16 @@
+{
+  "name": "feral-bond",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Platformer d'apprivoisement de prédateurs, inspiré de Rain World - jouable solo ou en ligne (salon privé par code / partie publique)",
+  "scripts": {
+    "android:add": "npx cap add android",
+    "android:sync": "npx cap sync android",
+    "server": "cd server && npm install && npm start"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.1.0",
+    "@capacitor/cli": "^6.1.0",
+    "@capacitor/core": "^6.1.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "appId": "com.feralbond.app",
+  "appName": "Feral Bond",
+  "webDir": "www",
+  "backgroundColor": "#0a0d0a",
+  "android": {
+    "allowMixedContent": true
+  }
+}

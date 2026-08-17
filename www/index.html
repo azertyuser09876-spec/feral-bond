@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+<title>FERAL BOND</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="ui-root">
+    <div id="hud" class="hidden">
+      <div id="bond-panel"></div>
+      <div id="room-code-display"></div>
+      <div id="hint-text"></div>
+    </div>
+
+    <div id="menu-screen">
+      <h1>FERAL BOND</h1>
+      <p class="subtitle">survis. apprivoise. lie-toi à la meute.</p>
+
+      <div class="menu-block">
+        <input id="player-name" maxlength="14" placeholder="ton pseudo" />
+      </div>
+
+      <div class="menu-block">
+        <button id="btn-solo">Jouer en solo</button>
+      </div>
+
+      <div class="menu-block server-block">
+        <input id="server-url" placeholder="URL du serveur (ex: wss://tonserveur.up.railway.app)" />
+      </div>
+
+      <div class="menu-block row">
+        <button id="btn-create-private">Créer une partie privée</button>
+        <button id="btn-join-public">Rejoindre une partie publique</button>
+      </div>
+
+      <div class="menu-block row">
+        <input id="join-code" maxlength="6" placeholder="CODE" />
+        <button id="btn-join-code">Rejoindre avec un code</button>
+      </div>
+
+      <div id="menu-status"></div>
+    </div>
+  </div>
+
+  <div id="game-container"></div>
+
+  <script src="js/lib/phaser.min.js"></script>
+  <script src="js/lib/socket.io.min.js"></script>
+
+  <script src="js/game/net/NetworkManager.js"></script>
+  <script src="js/game/systems/TameSystem.js"></script>
+  <script src="js/game/entities/Player.js"></script>
+  <script src="js/game/entities/Predator.js"></script>
+  <script src="js/game/scenes/BootScene.js"></script>
+  <script src="js/game/scenes/GameScene.js"></script>
+  <script src="js/game/main.js"></script>
+</body>
+</html>
